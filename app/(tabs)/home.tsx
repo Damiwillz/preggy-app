@@ -1004,6 +1004,58 @@ export default function HomeScreen() {
         babyName={babyName}
       />
 
+      <AnimatedPressable
+        onPress={() => router.push('/my-week' as never)}
+        style={[
+          styles.myWeekCard,
+          {
+            backgroundColor: palette.accent,
+            borderColor: palette.accent,
+          },
+        ]}
+      >
+        <View style={styles.myWeekIcon}>
+          <Ionicons
+            name="calendar-clear-outline"
+            size={26}
+            color={palette.onAccent}
+          />
+        </View>
+
+        <View style={styles.myWeekContent}>
+          <Text
+            style={[
+              styles.myWeekKicker,
+              { color: palette.onAccent },
+            ]}
+          >
+            MY WEEK
+          </Text>
+          <Text
+            style={[
+              styles.myWeekTitle,
+              { color: palette.onAccent },
+            ]}
+          >
+            See everything coming up
+          </Text>
+          <Text
+            style={[
+              styles.myWeekCopy,
+              { color: palette.onAccent },
+            ]}
+          >
+            Appointments, medication, care checks and questions.
+          </Text>
+        </View>
+
+        <Ionicons
+          name="arrow-forward"
+          size={21}
+          color={palette.onAccent}
+        />
+      </AnimatedPressable>
+
       <View style={[styles.sectionCard, { backgroundColor: palette.surface, borderColor: palette.line }]}>
         <View style={styles.sectionTop}>
           <View>
@@ -1096,6 +1148,43 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
+  myWeekCard: {
+    minHeight: 116,
+    borderWidth: 1,
+    borderRadius: 27,
+    padding: 17,
+    marginBottom: 15,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  myWeekIcon: {
+    width: 54,
+    height: 54,
+    borderRadius: 19,
+    backgroundColor: 'rgba(255,255,255,0.18)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  myWeekContent: {
+    flex: 1,
+    marginHorizontal: 13,
+  },
+  myWeekKicker: {
+    ...type.tiny,
+    letterSpacing: 1,
+    opacity: 0.82,
+  },
+  myWeekTitle: {
+    ...type.bodyStrong,
+    fontSize: 18,
+    marginTop: 3,
+  },
+  myWeekCopy: {
+    ...type.tiny,
+    lineHeight: 16,
+    marginTop: 3,
+    opacity: 0.86,
+  },
   welcomeRow: {
     minHeight: 94,
     flexDirection: 'row',
