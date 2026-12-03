@@ -316,7 +316,10 @@ export function Header({
             <View
               style={[
                 styles.logoMark,
-                { backgroundColor: palette.accentSoft },
+                {
+                  backgroundColor: palette.accentSoft,
+                  borderColor: palette.gold,
+                },
               ]}
             >
               <Ionicons
@@ -618,7 +621,7 @@ export function Header({
 
 const styles = StyleSheet.create({
   header: {
-    minHeight: 62,
+    minHeight: 68,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -627,26 +630,27 @@ const styles = StyleSheet.create({
   logo: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
+    gap: 11,
   },
   logoMark: {
-    width: 38,
-    height: 38,
-    borderRadius: 15,
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    borderWidth: StyleSheet.hairlineWidth,
     alignItems: 'center',
     justifyContent: 'center',
   },
   brand: {
     ...type.brand,
-    fontSize: 27,
-    lineHeight: 33,
-    letterSpacing: -0.8,
+    fontSize: 28,
+    lineHeight: 35,
+    letterSpacing: -0.55,
   },
   navigationButton: {
     width: 44,
     height: 44,
-    borderRadius: 17,
-    borderWidth: 1,
+    borderRadius: 22,
+    borderWidth: StyleSheet.hairlineWidth,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -672,15 +676,15 @@ const styles = StyleSheet.create({
   avatarRing: {
     width: 47,
     height: 47,
-    borderRadius: 19,
-    borderWidth: 1,
+    borderRadius: 24,
+    borderWidth: StyleSheet.hairlineWidth,
     alignItems: 'center',
     justifyContent: 'center',
   },
   avatar: {
     width: 39,
     height: 39,
-    borderRadius: 16,
+    borderRadius: 20,
   },
   onlineDot: {
     position: 'absolute',
@@ -706,8 +710,8 @@ const styles = StyleSheet.create({
   },
   sheet: {
     maxHeight: '88%',
-    borderTopLeftRadius: 32,
-    borderTopRightRadius: 32,
+    borderTopLeftRadius: 38,
+    borderTopRightRadius: 38,
     borderWidth: 1,
     paddingTop: 10,
     paddingHorizontal: 18,
@@ -716,8 +720,8 @@ const styles = StyleSheet.create({
       width: 0,
       height: -10,
     },
-    shadowOpacity: 0.16,
-    shadowRadius: 30,
+    shadowOpacity: 0.2,
+    shadowRadius: 38,
     elevation: 22,
   },
   sheetHandle: {

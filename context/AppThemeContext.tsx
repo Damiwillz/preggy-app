@@ -27,6 +27,10 @@ type Palette = {
   success: string;
   warning: string;
   danger: string;
+  gold: string;
+  goldSoft: string;
+  shadow: string;
+  glass: string;
 };
 
 type AppThemeContextValue = {
@@ -40,36 +44,36 @@ type AppThemeContextValue = {
 
 const accentMap: Record<AccentColor, { light: string; dark: string; strongLight: string; strongDark: string; softLight: string; softDark: string }> = {
   rose: {
-    light: '#C96D73',
-    dark: '#F5A6B4',
-    strongLight: '#765B60',
-    strongDark: '#FFCAD4',
-    softLight: '#FFE2E7',
-    softDark: '#4B2832',
+    light: '#B85F6D',
+    dark: '#ECA7B2',
+    strongLight: '#703D49',
+    strongDark: '#FFD0D7',
+    softLight: '#F5E2E4',
+    softDark: '#492A32',
   },
   plum: {
-    light: '#6E4460',
-    dark: '#DFA8CE',
-    strongLight: '#5E2C4D',
-    strongDark: '#F3C5E3',
-    softLight: '#F1DCEB',
-    softDark: '#422238',
+    light: '#684A60',
+    dark: '#D9ACCA',
+    strongLight: '#493242',
+    strongDark: '#F0C9E1',
+    softLight: '#EEE4EA',
+    softDark: '#3E2937',
   },
   peach: {
-    light: '#C97951',
-    dark: '#F6B68F',
-    strongLight: '#8C4B2F',
-    strongDark: '#FFD2B8',
-    softLight: '#FFE3D4',
-    softDark: '#4B2B20',
+    light: '#B8795C',
+    dark: '#EAB394',
+    strongLight: '#744733',
+    strongDark: '#F7D1BC',
+    softLight: '#F4E6DD',
+    softDark: '#443027',
   },
   mint: {
-    light: '#5E8E6B',
-    dark: '#A6D7B0',
-    strongLight: '#3E704B',
-    strongDark: '#C5EBCB',
-    softLight: '#DFF3E4',
-    softDark: '#213D2A',
+    light: '#557B6A',
+    dark: '#9EC8B2',
+    strongLight: '#365647',
+    strongDark: '#C9E4D6',
+    softLight: '#E1EBE5',
+    softDark: '#273C32',
   },
 };
 
@@ -96,23 +100,29 @@ function buildPalette(isDark: boolean, accentColor: AccentColor): Palette {
 
   return {
     isDark,
-    canvas: isDark ? '#100B0E' : '#FFF8F5',
-    surface: isDark ? '#191216' : '#FFFFFF',
-    elevated: isDark ? '#22191E' : '#FFFFFF',
-    softSurface: isDark ? '#2B2026' : '#FFF0EC',
+    canvas: isDark ? '#100D0E' : '#F8F3ED',
+    surface: isDark ? '#1A1517' : '#FFFCF8',
+    elevated: isDark ? '#241D20' : '#FFFFFF',
+    softSurface: isDark ? '#2B2326' : '#F1E9E1',
     accent: isDark ? accent.dark : accent.light,
     accentStrong: isDark ? accent.strongDark : accent.strongLight,
     accentSoft: isDark ? accent.softDark : accent.softLight,
-    accentMuted: isDark ? '#B8919F' : '#A87C86',
-    onAccent: isDark ? '#241219' : '#FFFFFF',
-    ink: isDark ? '#FFF5F8' : '#25171D',
-    text: isDark ? '#D8C6CE' : '#5F4A52',
-    muted: isDark ? '#A8959D' : '#9B8790',
-    line: isDark ? '#3D3036' : '#EEDBD7',
-    tab: isDark ? '#171115' : '#FFFDFB',
-    success: isDark ? '#A6D7A6' : '#6C996A',
-    warning: isDark ? '#E8CF7E' : '#B9892E',
-    danger: isDark ? '#FF8F9A' : '#B23A48',
+    accentMuted: isDark ? '#B99AA4' : '#9D7B82',
+    onAccent: isDark ? '#24191D' : '#FFFCFA',
+    ink: isDark ? '#FAF4F1' : '#261D20',
+    text: isDark ? '#D3C7C4' : '#62565A',
+    muted: isDark ? '#9F9291' : '#978A87',
+    line: isDark ? '#3D3436' : '#E4D8CE',
+    tab: isDark ? '#181416' : '#FFFCF8',
+    success: isDark ? '#A8CEB1' : '#617F6A',
+    warning: isDark ? '#D9C180' : '#A57C38',
+    danger: isDark ? '#ED929A' : '#A84652',
+    gold: isDark ? '#D8BF82' : '#A98648',
+    goldSoft: isDark ? '#3D3425' : '#EEE3CD',
+    shadow: isDark ? '#000000' : '#584249',
+    glass: isDark
+      ? 'rgba(255,255,255,0.06)'
+      : 'rgba(255,255,255,0.72)',
   };
 }
 

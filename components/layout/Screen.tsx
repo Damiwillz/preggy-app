@@ -6,6 +6,7 @@ import {
   Platform,
   ScrollView,
   StyleSheet,
+  View,
   ViewProps,
 } from 'react-native';
 import { useFocusEffect } from 'expo-router';
@@ -42,8 +43,8 @@ export function Screen({
 
       const animation = Animated.timing(entrance, {
         toValue: 1,
-        duration: 420,
-        easing: Easing.out(Easing.cubic),
+        duration: 520,
+        easing: Easing.out(Easing.exp),
         useNativeDriver: true,
       });
 
@@ -60,13 +61,13 @@ export function Screen({
           {
             translateY: entrance.interpolate({
               inputRange: [0, 1],
-              outputRange: [16, 0],
+              outputRange: [11, 0],
             }),
           },
           {
             scale: entrance.interpolate({
               inputRange: [0, 1],
-              outputRange: [0.99, 1],
+              outputRange: [0.995, 1],
             }),
           },
         ],
@@ -96,6 +97,22 @@ export function Screen({
       ]}
       edges={['top']}
     >
+      <View
+        pointerEvents="none"
+        style={[
+          styles.glowOne,
+          { backgroundColor: palette.accentSoft },
+        ]}
+      />
+
+      <View
+        pointerEvents="none"
+        style={[
+          styles.glowTwo,
+          { backgroundColor: palette.goldSoft },
+        ]}
+      />
+
       <KeyboardAvoidingView
         style={styles.keyboard}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -131,6 +148,24 @@ const styles = StyleSheet.create({
   },
   content: {
     paddingHorizontal: screenPad,
-    paddingTop: 8,
+    paddingTop: 12,
+  },
+  glowOne: {
+    position: 'absolute',
+    width: 260,
+    height: 260,
+    borderRadius: 130,
+    right: -145,
+    top: -125,
+    opacity: 0.3,
+  },
+  glowTwo: {
+    position: 'absolute',
+    width: 220,
+    height: 220,
+    borderRadius: 110,
+    left: -150,
+    top: 250,
+    opacity: 0.16,
   },
 });

@@ -33,13 +33,23 @@ export function Card({
             ? palette.elevated
             : palette.surface,
           borderColor: palette.line,
-          shadowColor: palette.ink,
+          shadowColor: palette.shadow,
         },
         padded && styles.padded,
         elevated && styles.elevated,
         style,
       ]}
     >
+      <View
+        pointerEvents="none"
+        style={[
+          styles.highlight,
+          {
+            backgroundColor: palette.glass,
+          },
+        ]}
+      />
+
       {children}
     </View>
   );
@@ -47,12 +57,20 @@ export function Card({
 
 const styles = StyleSheet.create({
   card: {
-    borderRadius: 24,
-    borderWidth: 1,
+    borderRadius: 28,
+    borderWidth: StyleSheet.hairlineWidth,
     overflow: 'hidden',
   },
+  highlight: {
+    position: 'absolute',
+    top: 0,
+    left: 24,
+    right: 24,
+    height: 1,
+    opacity: 0.8,
+  },
   padded: {
-    padding: 18,
+    padding: 19,
   },
   elevated: {
     overflow: 'visible',
@@ -60,13 +78,13 @@ const styles = StyleSheet.create({
       ios: {
         shadowOffset: {
           width: 0,
-          height: 10,
+          height: 14,
         },
-        shadowOpacity: 0.08,
-        shadowRadius: 24,
+        shadowOpacity: 0.11,
+        shadowRadius: 30,
       },
       android: {
-        elevation: 4,
+        elevation: 5,
       },
     }),
   },
