@@ -911,31 +911,129 @@ export default function HomeScreen() {
         })}
       </ScrollView>
 
-      <AnimatedPressable onPress={() => router.push('/baby-growth' as never)}>
+      <AnimatedPressable
+        onPress={() => router.push('/baby-growth' as never)}
+        style={styles.babyCardTouch}
+      >
         <LinearGradient
           colors={[
             palette.surface,
-            withAlpha(palette.accent, palette.isDark ? 0.2 : 0.16),
             palette.softSurface,
+            withAlpha(palette.accent, palette.isDark ? 0.13 : 0.07),
           ]}
-          start={{ x: 0.1, y: 0 }}
+          start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
-          style={[styles.babyCard, { borderColor: palette.line }]}
+          style={[
+            styles.babyCard,
+            {
+              borderColor: palette.line,
+              shadowColor: palette.shadow,
+            },
+          ]}
         >
-          <View style={styles.openPill}>
-            <Ionicons name="play-circle" size={16} color="#FFFFFF" />
-            <Text style={styles.openText}>Growth</Text>
+          <View
+            style={[
+              styles.babyArtworkFrame,
+              {
+                backgroundColor: '#FFFFFF',
+                borderColor: palette.line,
+              },
+            ]}
+          >
+            <BabyVisual week={activeWeek} palette={palette} />
+
+            <View style={styles.artworkLabel}>
+              <Ionicons name="sparkles" size={13} color={palette.accent} />
+              <Text
+                style={[
+                  styles.artworkLabelText,
+                  { color: palette.ink },
+                ]}
+              >
+                WEEK {activeWeek} DEVELOPMENT
+              </Text>
+            </View>
           </View>
 
-          <BabyVisual week={activeWeek} palette={palette} />
+          <View style={styles.babyCardFooter}>
+            <View
+              style={[
+                styles.babyFooterIcon,
+                { backgroundColor: palette.accentSoft },
+              ]}
+            >
+              <Ionicons
+                name="leaf-outline"
+                size={22}
+                color={palette.accent}
+              />
+            </View>
 
-          <View style={styles.glassPill}>
-            <Text style={[styles.stageLabel, { color: palette.text }]}>{stage.label}</Text>
-            <View style={styles.glassLine}>
-              <Text style={[styles.glassWeek, { color: palette.ink }]}>{activeWeek}</Text>
-              <Text style={[styles.glassSmall, { color: palette.text }]}>Weeks</Text>
-              <Text style={[styles.glassWeek, { color: palette.ink }]}>{activeDay}</Text>
-              <Text style={[styles.glassSmall, { color: palette.text }]}>Days</Text>
+            <View style={styles.babyFooterCopy}>
+              <Text
+                style={[
+                  styles.babyFooterEyebrow,
+                  { color: palette.accent },
+                ]}
+              >
+                {stage.label.toUpperCase()}
+              </Text>
+
+              <View style={styles.babyFooterNumbers}>
+                <Text
+                  style={[
+                    styles.babyFooterWeek,
+                    { color: palette.ink },
+                  ]}
+                >
+                  {activeWeek}
+                </Text>
+                <Text
+                  style={[
+                    styles.babyFooterUnit,
+                    { color: palette.text },
+                  ]}
+                >
+                  weeks
+                </Text>
+
+                <View
+                  style={[
+                    styles.babyFooterDot,
+                    { backgroundColor: palette.line },
+                  ]}
+                />
+
+                <Text
+                  style={[
+                    styles.babyFooterWeek,
+                    { color: palette.ink },
+                  ]}
+                >
+                  {activeDay}
+                </Text>
+                <Text
+                  style={[
+                    styles.babyFooterUnit,
+                    { color: palette.text },
+                  ]}
+                >
+                  days
+                </Text>
+              </View>
+            </View>
+
+            <View
+              style={[
+                styles.babyFooterArrow,
+                { backgroundColor: palette.accent },
+              ]}
+            >
+              <Ionicons
+                name="arrow-forward"
+                size={18}
+                color={palette.onAccent}
+              />
             </View>
           </View>
         </LinearGradient>
@@ -1292,12 +1390,99 @@ const styles = StyleSheet.create({
     ...type.tiny,
     fontSize: 12,
   },
-  babyCard: {
-    height: 320,
-    borderRadius: 32,
-    borderWidth: 1,
+  babyCardTouch: {
     marginBottom: 12,
+  },
+  babyCard: {
+    height: 390,
+    borderRadius: 34,
+    borderWidth: StyleSheet.hairlineWidth,
+    padding: 12,
     overflow: 'hidden',
+    shadowOffset: { width: 0, height: 14 },
+    shadowOpacity: 0.1,
+    shadowRadius: 28,
+    elevation: 5,
+  },
+  babyArtworkFrame: {
+    height: 278,
+    borderRadius: 27,
+    borderWidth: StyleSheet.hairlineWidth,
+    overflow: 'hidden',
+    position: 'relative',
+  },
+  artworkLabel: {
+    position: 'absolute',
+    top: 14,
+    left: 14,
+    zIndex: 5,
+    minHeight: 32,
+    borderRadius: 16,
+    paddingHorizontal: 12,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    backgroundColor: 'rgba(255,255,255,0.9)',
+  },
+  artworkLabelText: {
+    fontSize: 10,
+    lineHeight: 13,
+    fontWeight: '800',
+    letterSpacing: 0.7,
+  },
+  babyCardFooter: {
+    flex: 1,
+    minHeight: 82,
+    paddingHorizontal: 6,
+    paddingTop: 13,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  babyFooterIcon: {
+    width: 48,
+    height: 48,
+    borderRadius: 17,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  babyFooterCopy: {
+    flex: 1,
+    paddingHorizontal: 13,
+  },
+  babyFooterEyebrow: {
+    fontSize: 10,
+    lineHeight: 14,
+    fontWeight: '800',
+    letterSpacing: 0.8,
+    marginBottom: 2,
+  },
+  babyFooterNumbers: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    gap: 5,
+  },
+  babyFooterWeek: {
+    fontSize: 24,
+    lineHeight: 29,
+    fontWeight: '800',
+    letterSpacing: -0.8,
+  },
+  babyFooterUnit: {
+    fontSize: 13,
+    lineHeight: 18,
+    fontWeight: '600',
+  },
+  babyFooterDot: {
+    width: 4,
+    height: 4,
+    borderRadius: 2,
+    marginHorizontal: 3,
+    alignSelf: 'center',
+  },
+  babyFooterArrow: {
+    width: 42,
+    height: 42,
+    borderRadius: 21,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -1325,8 +1510,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   foetusImage: {
-    width: '112%',
-    height: '112%',
+    width: '100%',
+    height: '100%',
     zIndex: 3,
   },
   fetusSvg: {
