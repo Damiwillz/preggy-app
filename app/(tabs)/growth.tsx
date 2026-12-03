@@ -492,11 +492,42 @@ export default function GrowthScreen() {
           </AnimatedPressable>
         </View>
 
-        <Image
-          source={require('../../assets/images/home-foetus.png')}
-          style={styles.babyImage}
-          resizeMode="contain"
-        />
+        <View
+          style={[
+            styles.babyArtwork,
+            {
+              backgroundColor: '#FFFFFF',
+              borderColor: palette.line,
+            },
+          ]}
+        >
+          <Image
+            source={require('../../assets/images/home-foetus.png')}
+            style={styles.babyImage}
+            resizeMode="contain"
+          />
+
+          <View
+            style={[
+              styles.developmentBadge,
+              { backgroundColor: palette.accentSoft },
+            ]}
+          >
+            <Ionicons
+              name="sparkles"
+              size={13}
+              color={palette.accent}
+            />
+            <Text
+              style={[
+                styles.developmentBadgeText,
+                { color: palette.accent },
+              ]}
+            >
+              WEEK {activeWeek}
+            </Text>
+          </View>
+        </View>
 
         <View
           style={[
@@ -839,7 +870,7 @@ const styles = StyleSheet.create({
     marginTop: 1,
   },
   hero: {
-    height: 430,
+    height: 462,
     borderRadius: 34,
     borderWidth: 1,
     padding: 19,
@@ -887,22 +918,47 @@ const styles = StyleSheet.create({
   openText: {
     ...type.small,
   },
-  babyImage: {
+  babyArtwork: {
     position: 'absolute',
-    width: '108%',
-    height: '82%',
-    alignSelf: 'center',
-    bottom: 16,
+    top: 82,
+    left: 18,
+    right: 18,
+    height: 258,
+    borderRadius: 28,
+    borderWidth: StyleSheet.hairlineWidth,
+    overflow: 'hidden',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  babyImage: {
+    width: '100%',
+    height: '100%',
+  },
+  developmentBadge: {
+    position: 'absolute',
+    left: 13,
+    bottom: 13,
+    minHeight: 32,
+    borderRadius: 16,
+    paddingHorizontal: 11,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  developmentBadgeText: {
+    ...type.tiny,
+    fontSize: 9,
+    letterSpacing: 0.8,
   },
   heroInformation: {
     position: 'absolute',
     left: 18,
     right: 18,
     bottom: 18,
-    minHeight: 83,
-    borderRadius: 23,
-    borderWidth: 1,
-    paddingHorizontal: 17,
+    height: 88,
+    borderRadius: 24,
+    borderWidth: StyleSheet.hairlineWidth,
+    paddingHorizontal: 18,
     justifyContent: 'center',
     zIndex: 5,
   },
