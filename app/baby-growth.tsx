@@ -210,29 +210,89 @@ export default function BabyGrowthScreen() {
       <LinearGradient
         colors={[
           palette.surface,
-          withAlpha(palette.accent, palette.isDark ? 0.22 : 0.14),
           palette.softSurface,
+          withAlpha(palette.accent, palette.isDark ? 0.15 : 0.08),
         ]}
-        start={{ x: 0.1, y: 0 }}
+        start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
-        style={[styles.heroCard, { borderColor: palette.line }]}
+        style={[
+          styles.heroCard,
+          {
+            borderColor: palette.line,
+            shadowColor: palette.shadow,
+          },
+        ]}
       >
         <View style={styles.heroTop}>
-          <View>
-            <Text style={[styles.heroLabel, { color: palette.accent }]}>{trimester}</Text>
-            <Text style={[styles.heroTitle, { color: palette.ink }]}>
-              Week {activeWeek} {activeDay ? '• Day ' + activeDay : ''}
+          <View style={styles.heroTextWrap}>
+            <Text
+              style={[
+                styles.heroLabel,
+                { color: palette.accent },
+              ]}
+            >
+              {trimester.toUpperCase()}
+            </Text>
+
+            <Text
+              style={[
+                styles.heroTitle,
+                { color: palette.ink },
+              ]}
+            >
+              Week {activeWeek}
+              {activeDay ? ' · Day ' + activeDay : ''}
+            </Text>
+
+            <Text
+              style={[
+                styles.heroIntro,
+                { color: palette.text },
+              ]}
+            >
+              A quiet look at how {babyName} is growing.
             </Text>
           </View>
 
-          <View style={[styles.weekBubble, { backgroundColor: palette.accent }]}>
-            <Text style={[styles.weekBubbleText, { color: palette.onAccent }]}>{growthPercent}%</Text>
+          <View
+            style={[
+              styles.weekBubble,
+              {
+                backgroundColor: palette.goldSoft,
+                borderColor: palette.gold,
+              },
+            ]}
+          >
+            <Text
+              style={[
+                styles.weekBubbleText,
+                { color: palette.gold },
+              ]}
+            >
+              {growthPercent}%
+            </Text>
+
+            <Text
+              style={[
+                styles.weekBubbleLabel,
+                { color: palette.text },
+              ]}
+            >
+              complete
+            </Text>
           </View>
         </View>
 
-        <View style={styles.visualWrap}>
-          <View style={[styles.glowOne, { backgroundColor: withAlpha(palette.accent, 0.16) }]} />
-          <View style={[styles.glowTwo, { backgroundColor: withAlpha(palette.accent, 0.1) }]} />
+        <View
+          style={[
+            styles.imageFrame,
+            {
+              backgroundColor: '#FFFFFF',
+              borderColor: palette.goldSoft,
+              shadowColor: palette.shadow,
+            },
+          ]}
+        >
           <Image
             source={babyImage}
             resizeMode="contain"
@@ -243,11 +303,81 @@ export default function BabyGrowthScreen() {
               },
             ]}
           />
+
+          <View style={styles.frameLabel}>
+            <Ionicons
+              name="sparkles"
+              size={13}
+              color={palette.accent}
+            />
+            <Text
+              style={[
+                styles.frameLabelText,
+                { color: palette.ink },
+              ]}
+            >
+              WEEK {activeWeek} DEVELOPMENT
+            </Text>
+          </View>
         </View>
 
-        <View style={[styles.sizeCard, { backgroundColor: withAlpha('#FFFFFF', palette.isDark ? 0.12 : 0.68) }]}>
-          <Text style={[styles.sizeLabel, { color: palette.text }]}>About the size of</Text>
-          <Text style={[styles.sizeValue, { color: palette.ink }]}>{sizeText}</Text>
+        <View
+          style={[
+            styles.sizeRow,
+            {
+              backgroundColor: palette.glass,
+              borderColor: palette.line,
+            },
+          ]}
+        >
+          <View
+            style={[
+              styles.sizeIcon,
+              { backgroundColor: palette.goldSoft },
+            ]}
+          >
+            <Ionicons
+              name="leaf-outline"
+              size={21}
+              color={palette.gold}
+            />
+          </View>
+
+          <View style={styles.sizeContent}>
+            <Text
+              style={[
+                styles.sizeLabel,
+                { color: palette.muted },
+              ]}
+            >
+              ABOUT THE SIZE OF
+            </Text>
+
+            <Text
+              style={[
+                styles.sizeValue,
+                { color: palette.ink },
+              ]}
+            >
+              {sizeText}
+            </Text>
+          </View>
+
+          <View
+            style={[
+              styles.currentBadge,
+              { backgroundColor: palette.accentSoft },
+            ]}
+          >
+            <Text
+              style={[
+                styles.currentBadgeText,
+                { color: palette.accent },
+              ]}
+            >
+              W{activeWeek}
+            </Text>
+          </View>
         </View>
       </LinearGradient>
 
@@ -371,80 +501,144 @@ const styles = StyleSheet.create({
     marginTop: 7,
   },
   heroCard: {
-    minHeight: 390,
-    borderRadius: 32,
-    borderWidth: 1,
+    borderRadius: 34,
+    borderWidth: StyleSheet.hairlineWidth,
     padding: 18,
-    marginBottom: 12,
+    marginBottom: 14,
     overflow: 'hidden',
+    shadowOffset: {
+      width: 0,
+      height: 14,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 28,
+    elevation: 5,
   },
   heroTop: {
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     justifyContent: 'space-between',
-    zIndex: 5,
+    gap: 14,
+    marginBottom: 18,
+  },
+  heroTextWrap: {
+    flex: 1,
+    paddingTop: 2,
   },
   heroLabel: {
     ...type.section,
+    fontSize: 10,
+    letterSpacing: 1.7,
   },
   heroTitle: {
-    ...type.bodyStrong,
-    fontSize: 24,
-    lineHeight: 29,
+    ...type.title,
+    fontSize: 28,
+    lineHeight: 34,
     marginTop: 4,
   },
+  heroIntro: {
+    ...type.small,
+    lineHeight: 19,
+    marginTop: 5,
+  },
   weekBubble: {
-    width: 58,
-    height: 58,
-    borderRadius: 22,
+    minWidth: 64,
+    height: 64,
+    borderRadius: 24,
+    borderWidth: StyleSheet.hairlineWidth,
+    paddingHorizontal: 8,
     alignItems: 'center',
     justifyContent: 'center',
   },
   weekBubbleText: {
     ...type.bodyStrong,
-    fontWeight: '900',
+    fontSize: 18,
+    lineHeight: 21,
   },
-  visualWrap: {
-    height: 255,
+  weekBubbleLabel: {
+    ...type.tiny,
+    fontSize: 9,
+    marginTop: 1,
+  },
+  imageFrame: {
+    width: '100%',
+    height: 250,
+    borderRadius: 28,
+    borderWidth: StyleSheet.hairlineWidth,
+    overflow: 'hidden',
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 8,
+    shadowOffset: {
+      width: 0,
+      height: 10,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 22,
+    elevation: 4,
   },
   babyImage: {
-    width: '112%',
-    height: '112%',
-    zIndex: 3,
+    width: '100%',
+    height: '100%',
   },
-  glowOne: {
+  frameLabel: {
     position: 'absolute',
-    width: 220,
-    height: 220,
-    borderRadius: 110,
-  },
-  glowTwo: {
-    position: 'absolute',
-    width: 300,
-    height: 300,
-    borderRadius: 150,
-    right: -90,
-    bottom: -60,
-  },
-  sizeCard: {
-    alignSelf: 'center',
-    borderRadius: 22,
-    paddingHorizontal: 18,
-    paddingVertical: 11,
+    left: 13,
+    bottom: 13,
+    minHeight: 30,
+    borderRadius: 15,
+    paddingHorizontal: 10,
+    backgroundColor: 'rgba(255,255,255,0.86)',
+    flexDirection: 'row',
     alignItems: 'center',
-    minWidth: 190,
+    gap: 6,
+  },
+  frameLabelText: {
+    ...type.tiny,
+    fontSize: 9,
+    letterSpacing: 0.9,
+  },
+  sizeRow: {
+    minHeight: 78,
+    borderRadius: 24,
+    borderWidth: StyleSheet.hairlineWidth,
+    padding: 12,
+    marginTop: 13,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  sizeIcon: {
+    width: 45,
+    height: 45,
+    borderRadius: 17,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  sizeContent: {
+    flex: 1,
+    marginHorizontal: 12,
+  },
+  currentBadge: {
+    minWidth: 45,
+    height: 38,
+    borderRadius: 15,
+    paddingHorizontal: 9,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  currentBadgeText: {
+    ...type.tiny,
+    letterSpacing: 0.5,
   },
   sizeLabel: {
     ...type.tiny,
+    fontSize: 9,
+    letterSpacing: 1,
   },
   sizeValue: {
     ...type.bodyStrong,
     fontSize: 18,
     lineHeight: 23,
-    marginTop: 2,
+    marginTop: 3,
     textTransform: 'capitalize',
   },
   progressTrack: {
