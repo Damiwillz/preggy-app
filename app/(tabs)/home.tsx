@@ -1154,6 +1154,47 @@ export default function HomeScreen() {
         />
       </AnimatedPressable>
 
+      <AnimatedPressable
+        onPress={() => router.push('/preggy-pace' as never)}
+        style={[
+          styles.paceCard,
+          {
+            backgroundColor: palette.surface,
+            borderColor: palette.line,
+          },
+        ]}
+      >
+        <View
+          style={[
+            styles.paceIcon,
+            { backgroundColor: palette.accentSoft },
+          ]}
+        >
+          <Ionicons name="battery-half-outline" size={25} color={palette.accent} />
+        </View>
+
+        <View style={styles.paceCopy}>
+          <Text style={[styles.paceEyebrow, { color: palette.accent }]}>
+            NEW · PREGGY PACE
+          </Text>
+          <Text style={[styles.paceTitle, { color: palette.ink }]}>
+            Plan for your energy
+          </Text>
+          <Text style={[styles.paceDetail, { color: palette.text }]}>
+            Turn how you feel into a kinder plan for today.
+          </Text>
+        </View>
+
+        <View
+          style={[
+            styles.paceArrow,
+            { backgroundColor: palette.accent },
+          ]}
+        >
+          <Ionicons name="arrow-forward" size={18} color={palette.onAccent} />
+        </View>
+      </AnimatedPressable>
+
       <View style={[styles.sectionCard, { backgroundColor: palette.surface, borderColor: palette.line }]}>
         <View style={styles.sectionTop}>
           <View>
@@ -1774,6 +1815,47 @@ const styles = StyleSheet.create({
   metricDetail: {
     ...type.tiny,
     marginTop: 3,
+  },
+  paceCard: {
+    minHeight: 112,
+    borderRadius: 27,
+    borderWidth: StyleSheet.hairlineWidth,
+    padding: 16,
+    marginBottom: 14,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  paceIcon: {
+    width: 54,
+    height: 54,
+    borderRadius: 19,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  paceCopy: {
+    flex: 1,
+    paddingHorizontal: 13,
+  },
+  paceEyebrow: {
+    ...type.tiny,
+    fontSize: 9,
+    letterSpacing: 0.9,
+  },
+  paceTitle: {
+    ...type.bodyStrong,
+    fontSize: 18,
+    marginTop: 2,
+  },
+  paceDetail: {
+    ...type.small,
+    marginTop: 3,
+  },
+  paceArrow: {
+    width: 39,
+    height: 39,
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   sectionCard: {
     borderWidth: 1,
