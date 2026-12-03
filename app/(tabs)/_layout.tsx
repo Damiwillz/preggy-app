@@ -97,6 +97,7 @@ export default function TabLayout() {
             borderRadius: 18,
           },
           tabBarLabelStyle: {
+            fontFamily: 'PlusJakartaSans_700Bold',
             fontSize: 10,
             fontWeight: '700',
             letterSpacing: 0.25,
