@@ -1259,6 +1259,70 @@ export default function HomeScreen() {
         </View>
       </AnimatedPressable>
 
+      <AnimatedPressable
+        onPress={() => router.push('/load-share' as never)}
+        style={[
+          styles.loadShareCard,
+          {
+            backgroundColor: palette.ink,
+            borderColor: palette.ink,
+          },
+        ]}
+      >
+        <View
+          style={[
+            styles.loadShareIcon,
+            { backgroundColor: palette.accent },
+          ]}
+        >
+          <Ionicons
+            name="people-outline"
+            size={25}
+            color={palette.onAccent}
+          />
+        </View>
+
+        <View style={styles.loadShareCopy}>
+          <Text
+            style={[
+              styles.loadShareEyebrow,
+              { color: palette.accentSoft },
+            ]}
+          >
+            LOAD SHARE
+          </Text>
+          <Text
+            style={[
+              styles.loadShareTitle,
+              { color: palette.surface },
+            ]}
+          >
+            Share what you carry
+          </Text>
+          <Text
+            style={[
+              styles.loadShareDetail,
+              { color: palette.muted },
+            ]}
+          >
+            Reassign responsibilities and protect your energy.
+          </Text>
+        </View>
+
+        <View
+          style={[
+            styles.loadShareArrow,
+            { backgroundColor: palette.surface },
+          ]}
+        >
+          <Ionicons
+            name="arrow-forward"
+            size={18}
+            color={palette.ink}
+          />
+        </View>
+      </AnimatedPressable>
+
       <View style={[styles.sectionCard, { backgroundColor: palette.surface, borderColor: palette.line }]}>
         <View style={styles.sectionTop}>
           <View>
@@ -1956,6 +2020,47 @@ const styles = StyleSheet.create({
     marginTop: 3,
   },
   supportSignalArrow: {
+    width: 39,
+    height: 39,
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  loadShareCard: {
+    minHeight: 118,
+    borderRadius: 27,
+    borderWidth: StyleSheet.hairlineWidth,
+    padding: 16,
+    marginBottom: 14,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  loadShareIcon: {
+    width: 54,
+    height: 54,
+    borderRadius: 19,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  loadShareCopy: {
+    flex: 1,
+    paddingHorizontal: 13,
+  },
+  loadShareEyebrow: {
+    ...type.tiny,
+    fontSize: 9,
+    letterSpacing: 0.9,
+  },
+  loadShareTitle: {
+    ...type.bodyStrong,
+    fontSize: 18,
+    marginTop: 2,
+  },
+  loadShareDetail: {
+    ...type.small,
+    marginTop: 3,
+  },
+  loadShareArrow: {
     width: 39,
     height: 39,
     borderRadius: 16,
