@@ -1195,6 +1195,70 @@ export default function HomeScreen() {
         </View>
       </AnimatedPressable>
 
+      <AnimatedPressable
+        onPress={() => router.push('/support-signal' as never)}
+        style={[
+          styles.supportSignalCard,
+          {
+            backgroundColor: palette.surface,
+            borderColor: palette.line,
+          },
+        ]}
+      >
+        <View
+          style={[
+            styles.supportSignalIcon,
+            { backgroundColor: palette.accentSoft },
+          ]}
+        >
+          <Ionicons
+            name="heart-outline"
+            size={25}
+            color={palette.accent}
+          />
+        </View>
+
+        <View style={styles.supportSignalCopy}>
+          <Text
+            style={[
+              styles.supportSignalEyebrow,
+              { color: palette.accent },
+            ]}
+          >
+            SUPPORT SIGNAL
+          </Text>
+          <Text
+            style={[
+              styles.supportSignalTitle,
+              { color: palette.ink },
+            ]}
+          >
+            Tell them what you need
+          </Text>
+          <Text
+            style={[
+              styles.supportSignalDetail,
+              { color: palette.text },
+            ]}
+          >
+            Create and share a caring daily support message.
+          </Text>
+        </View>
+
+        <View
+          style={[
+            styles.supportSignalArrow,
+            { backgroundColor: palette.accent },
+          ]}
+        >
+          <Ionicons
+            name="arrow-forward"
+            size={18}
+            color={palette.onAccent}
+          />
+        </View>
+      </AnimatedPressable>
+
       <View style={[styles.sectionCard, { backgroundColor: palette.surface, borderColor: palette.line }]}>
         <View style={styles.sectionTop}>
           <View>
@@ -1851,6 +1915,47 @@ const styles = StyleSheet.create({
     marginTop: 3,
   },
   paceArrow: {
+    width: 39,
+    height: 39,
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  supportSignalCard: {
+    minHeight: 112,
+    borderRadius: 27,
+    borderWidth: StyleSheet.hairlineWidth,
+    padding: 16,
+    marginBottom: 14,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  supportSignalIcon: {
+    width: 54,
+    height: 54,
+    borderRadius: 19,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  supportSignalCopy: {
+    flex: 1,
+    paddingHorizontal: 13,
+  },
+  supportSignalEyebrow: {
+    ...type.tiny,
+    fontSize: 9,
+    letterSpacing: 0.9,
+  },
+  supportSignalTitle: {
+    ...type.bodyStrong,
+    fontSize: 18,
+    marginTop: 2,
+  },
+  supportSignalDetail: {
+    ...type.small,
+    marginTop: 3,
+  },
+  supportSignalArrow: {
     width: 39,
     height: 39,
     borderRadius: 16,
