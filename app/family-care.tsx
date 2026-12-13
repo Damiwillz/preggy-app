@@ -128,8 +128,8 @@ const familyCircle: CareItem[] = [
   },
   {
     icon: 'shield-checkmark-outline',
-    title: 'Visitor Plan',
-    copy: 'Set and share calm visiting boundaries.',
+    title: 'Visitor Gate',
+    copy: 'Set visiting times, permissions and family boundaries.',
     route: '/visitor-plan',
   },
   {
