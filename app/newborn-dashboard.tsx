@@ -358,6 +358,51 @@ export default function NewbornDashboardScreen() {
         </View>
       </View>
 
+      <AnimatedPressable
+        onPress={() => router.push('/night-shift' as never)}
+        style={styles.nightShiftCard}
+      >
+        <View style={styles.nightShiftTop}>
+          <View style={styles.nightShiftIcon}>
+            <Ionicons
+              name="moon"
+              size={25}
+              color="#E58A91"
+            />
+          </View>
+
+          <View style={styles.nightShiftBadge}>
+            <View style={styles.nightShiftDot} />
+            <Text style={styles.nightShiftBadgeText}>
+              LOW LIGHT
+            </Text>
+          </View>
+        </View>
+
+        <Text style={styles.nightShiftEyebrow}>
+          NIGHT SHIFT MODE
+        </Text>
+
+        <Text style={styles.nightShiftTitle}>
+          Calm, one-handed care
+        </Text>
+
+        <Text style={styles.nightShiftCopy}>
+          Quickly log feeding, diapers and sleep without a bright screen.
+        </Text>
+
+        <View style={styles.nightShiftOpen}>
+          <Text style={styles.nightShiftOpenText}>
+            Start night shift
+          </Text>
+          <Ionicons
+            name="arrow-forward"
+            size={18}
+            color="#100E12"
+          />
+        </View>
+      </AnimatedPressable>
+
       <Text style={[styles.sectionLabel, { color: palette.accent }]}>
         QUICK LOG
       </Text>
@@ -770,6 +815,83 @@ const styles = StyleSheet.create({
     width: 1,
     height: 31,
     backgroundColor: 'rgba(255,255,255,0.2)',
+  },
+  nightShiftCard: {
+    minHeight: 245,
+    borderRadius: 29,
+    padding: 19,
+    marginBottom: 24,
+    backgroundColor: '#100E12',
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: '#3A2E38',
+  },
+  nightShiftTop: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  nightShiftIcon: {
+    width: 50,
+    height: 50,
+    borderRadius: 18,
+    backgroundColor: '#3A232A',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  nightShiftBadge: {
+    minHeight: 34,
+    borderRadius: 14,
+    paddingHorizontal: 10,
+    backgroundColor: '#1B171D',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  nightShiftDot: {
+    width: 7,
+    height: 7,
+    borderRadius: 4,
+    backgroundColor: '#8FC7A3',
+  },
+  nightShiftBadgeText: {
+    ...type.tiny,
+    color: '#8FC7A3',
+    fontSize: 8,
+  },
+  nightShiftEyebrow: {
+    ...type.tiny,
+    color: '#E58A91',
+    letterSpacing: 1,
+    marginTop: 19,
+  },
+  nightShiftTitle: {
+    ...type.title,
+    color: '#FFF7F2',
+    fontSize: 25,
+    lineHeight: 31,
+    marginTop: 4,
+  },
+  nightShiftCopy: {
+    ...type.small,
+    color: '#BFAFB7',
+    lineHeight: 20,
+    marginTop: 5,
+    maxWidth: 280,
+  },
+  nightShiftOpen: {
+    minHeight: 46,
+    borderRadius: 16,
+    marginTop: 16,
+    paddingHorizontal: 14,
+    backgroundColor: '#E58A91',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  nightShiftOpenText: {
+    ...type.small,
+    color: '#100E12',
+    fontWeight: '800',
   },
   sectionLabel: {
     ...type.section,
