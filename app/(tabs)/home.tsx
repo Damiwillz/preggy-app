@@ -57,6 +57,16 @@ type DailyStreak = {
   checkedInToday: boolean;
 };
 
+type JourneyMode = 'pregnancy' | 'recovery' | 'newborn';
+
+type JourneyShortcut = {
+  icon: React.ComponentProps<typeof Ionicons>['name'];
+  title: string;
+  copy: string;
+  route: string;
+  featured?: boolean;
+};
+
 type CopilotSuggestion = {
   icon: keyof typeof Ionicons.glyphMap;
   title: string;
@@ -67,6 +77,8 @@ type CopilotSuggestion = {
 const DAILY_CARE_TOTAL = 5;
 const WATER_TARGET = 8;
 const GUEST_SYMPTOM_LOGS_KEY = 'preggy:guest-symptom-logs';
+const JOURNEY_HOME_MODE_KEY = 'preggy:journey-home-mode';
+const APP_MODE_KEY = 'preggy:app-mode';
 const homeFoetusImage = require('../../assets/images/home-foetus.png');
 
 const emptyWeeklySummary: WeeklySummary = {
@@ -616,6 +628,376 @@ function ActionCard({
   );
 }
 
+function JourneyModeSwitcher({
+  mode,
+  onChange,
+}: {
+  mode: JourneyMode;
+  onChange: (mode: JourneyMode) => void;
+}) {
+  const { palette } = useAppTheme();
+
+  const modes: Array<{
+    id: JourneyMode;
+    label: string;
+    icon: React.ComponentProps<typeof Ionicons>['name'];
+  }> = [
+    {
+      id: 'pregnancy',
+      label: 'Pregnancy',
+      icon: 'heart-outline',
+    },
+    {
+      id: 'recovery',
+      label: 'Recovery',
+      icon: 'leaf-outline',
+    },
+    {
+      id: 'newborn',
+      label: 'Newborn',
+      icon: 'happy-outline',
+    },
+  ];
+
+  return (
+    <View
+      style={[
+        styles.journeySwitcher,
+        {
+          backgroundColor: palette.surface,
+          borderColor: palette.line,
+        },
+      ]}
+    >
+      {modes.map((item) => {
+        const active = item.id === mode;
+
+        return (
+          <AnimatedPressable
+            key={item.id}
+            onPress={() => onChange(item.id)}
+            style={[
+              styles.journeyModeButton,
+              {
+                backgroundColor: active
+                  ? palette.accent
+                  : 'transparent',
+              },
+            ]}
+          >
+            <Ionicons
+              name={item.icon}
+              size={17}
+              color={
+                active
+                  ? palette.onAccent
+                  : palette.text
+              }
+            />
+
+            <Text
+              numberOfLines={1}
+              style={[
+                styles.journeyModeText,
+                {
+                  color: active
+                    ? palette.onAccent
+                    : palette.text,
+                },
+              ]}
+            >
+              {item.label}
+            </Text>
+          </AnimatedPressable>
+        );
+      })}
+    </View>
+  );
+}
+
+function FocusedJourneyHome({
+  mode,
+  firstName,
+}: {
+  mode: Exclude<JourneyMode, 'pregnancy'>;
+  firstName: string;
+}) {
+  const { palette } = useAppTheme();
+
+  const recoveryItems: JourneyShortcut[] = [
+    {
+      icon: 'pulse-outline',
+      title: 'Recovery check-in',
+      copy: 'Notice your mood, rest and physical comfort.',
+      route: '/recovery-check-in',
+      featured: true,
+    },
+    {
+      icon: 'battery-half-outline',
+      title: 'Energy budget',
+      copy: 'Plan today around the energy you actually have.',
+      route: '/energy-budget',
+    },
+    {
+      icon: 'leaf-outline',
+      title: 'Comfort profile',
+      copy: 'Record what helps you feel safe and supported.',
+      route: '/comfort-profile',
+    },
+    {
+      icon: 'people-outline',
+      title: 'Load Share',
+      copy: 'Move household responsibilities to your support circle.',
+      route: '/load-share',
+    },
+    {
+      icon: 'heart-outline',
+      title: 'Support Signal',
+      copy: 'Tell your people what you need today.',
+      route: '/support-signal',
+    },
+    {
+      icon: 'home-outline',
+      title: 'Postpartum plan',
+      copy: 'Organise rest, recovery and support at home.',
+      route: '/postpartum-plan',
+    },
+  ];
+
+  const newbornItems: JourneyShortcut[] = [
+    {
+      icon: 'grid-outline',
+      title: 'Newborn Dashboard',
+      copy: 'See feeding, diapers, sleep and recent activity.',
+      route: '/newborn-dashboard',
+      featured: true,
+    },
+    {
+      icon: 'moon-outline',
+      title: 'Night Shift',
+      copy: 'Use the calm one-handed care console.',
+      route: '/night-shift',
+    },
+    {
+      icon: 'swap-horizontal',
+      title: 'Care Shift Handoff',
+      copy: 'Prepare the next caregiver with one summary.',
+      route: '/care-shift-handoff',
+    },
+    {
+      icon: 'restaurant-outline',
+      title: 'Feeding',
+      copy: 'Record breastfeeding, bottles and formula.',
+      route: '/newborn-feeding',
+    },
+    {
+      icon: 'water-outline',
+      title: 'Diapers',
+      copy: 'Track wet, dirty and mixed changes.',
+      route: '/newborn-diaper',
+    },
+    {
+      icon: 'bed-outline',
+      title: 'Sleep',
+      copy: 'Start a sleep timer and review sessions.',
+      route: '/newborn-sleep',
+    },
+  ];
+
+  const recovery = mode === 'recovery';
+  const items = recovery ? recoveryItems : newbornItems;
+
+  return (
+    <>
+      <View style={styles.focusedWelcome}>
+        <Text style={[styles.focusedEyebrow, { color: palette.accent }]}>
+          {recovery ? 'RECOVERY HOME' : 'NEWBORN HOME'}
+        </Text>
+
+        <Text style={[styles.focusedGreeting, { color: palette.ink }]}>
+          {recovery
+            ? 'Take care of yourself, ' + firstName
+            : 'A calmer view of baby care'}
+        </Text>
+
+        <Text style={[styles.focusedIntro, { color: palette.text }]}>
+          {recovery
+            ? 'Your recovery deserves the same attention as every other part of the journey.'
+            : 'Only the newborn tools you need, without the pregnancy dashboard.'}
+        </Text>
+      </View>
+
+      <AnimatedPressable
+        onPress={() => router.push(items[0].route as never)}
+        style={[
+          styles.focusedHero,
+          { backgroundColor: palette.accent },
+        ]}
+      >
+        <View style={styles.focusedHeroTop}>
+          <View style={styles.focusedHeroIcon}>
+            <Ionicons
+              name={items[0].icon}
+              size={28}
+              color={palette.accent}
+            />
+          </View>
+
+          <View style={styles.focusedHeroBadge}>
+            <Text
+              style={[
+                styles.focusedHeroBadgeText,
+                { color: palette.onAccent },
+              ]}
+            >
+              OPEN
+            </Text>
+          </View>
+        </View>
+
+        <Text
+          style={[
+            styles.focusedHeroLabel,
+            { color: palette.onAccent },
+          ]}
+        >
+          {recovery ? 'YOUR RECOVERY TODAY' : 'BABY CARE TODAY'}
+        </Text>
+
+        <Text
+          style={[
+            styles.focusedHeroTitle,
+            { color: palette.onAccent },
+          ]}
+        >
+          {items[0].title}
+        </Text>
+
+        <Text
+          style={[
+            styles.focusedHeroCopy,
+            { color: palette.onAccent },
+          ]}
+        >
+          {items[0].copy}
+        </Text>
+      </AnimatedPressable>
+
+      <View style={styles.focusedSectionHeading}>
+        <View>
+          <Text style={[styles.focusedEyebrow, { color: palette.accent }]}>
+            {recovery ? 'SUPPORT YOUR HEALING' : 'QUICK CARE'}
+          </Text>
+          <Text style={[styles.focusedSectionTitle, { color: palette.ink }]}>
+            {recovery ? 'What do you need?' : 'What does baby need?'}
+          </Text>
+        </View>
+
+        <AnimatedPressable
+          onPress={() => router.push('/family-care' as never)}
+        >
+          <Text style={[styles.focusedSeeAll, { color: palette.accent }]}>
+            Family Care
+          </Text>
+        </AnimatedPressable>
+      </View>
+
+      <View style={styles.focusedGrid}>
+        {items.slice(1).map((item) => (
+          <AnimatedPressable
+            key={item.route}
+            onPress={() => router.push(item.route as never)}
+            style={[
+              styles.focusedCard,
+              {
+                backgroundColor: palette.surface,
+                borderColor: palette.line,
+              },
+            ]}
+          >
+            <View
+              style={[
+                styles.focusedCardIcon,
+                { backgroundColor: palette.accentSoft },
+              ]}
+            >
+              <Ionicons
+                name={item.icon}
+                size={23}
+                color={palette.accent}
+              />
+            </View>
+
+            <Text style={[styles.focusedCardTitle, { color: palette.ink }]}>
+              {item.title}
+            </Text>
+
+            <Text style={[styles.focusedCardCopy, { color: palette.text }]}>
+              {item.copy}
+            </Text>
+
+            <View
+              style={[
+                styles.focusedCardArrow,
+                { backgroundColor: palette.softSurface },
+              ]}
+            >
+              <Ionicons
+                name="arrow-forward"
+                size={16}
+                color={palette.accent}
+              />
+            </View>
+          </AnimatedPressable>
+        ))}
+      </View>
+
+      <AnimatedPressable
+        onPress={() =>
+          router.push(
+            recovery
+              ? '/support-signal' as never
+              : '/visitor-plan' as never
+          )
+        }
+        style={[
+          styles.focusedBottomCard,
+          {
+            backgroundColor: palette.ink,
+            borderColor: palette.ink,
+          },
+        ]}
+      >
+        <View>
+          <Text
+            style={[
+              styles.focusedBottomEyebrow,
+              { color: palette.accentSoft },
+            ]}
+          >
+            {recovery ? 'ASK FOR SUPPORT' : 'PROTECT YOUR FAMILY'}
+          </Text>
+
+          <Text
+            style={[
+              styles.focusedBottomTitle,
+              { color: palette.surface },
+            ]}
+          >
+            {recovery ? 'Send a Support Signal' : 'Open Visitor Gate'}
+          </Text>
+        </View>
+
+        <Ionicons
+          name="arrow-forward"
+          size={21}
+          color={palette.surface}
+        />
+      </AnimatedPressable>
+    </>
+  );
+}
+
 export default function HomeScreen() {
   const { palette } = useAppTheme();
 
@@ -630,6 +1012,9 @@ export default function HomeScreen() {
   const [dailyStreak, setDailyStreak] = useState<DailyStreak>(emptyDailyStreak);
   const [loading, setLoading] = useState(true);
   const [previewWeek, setPreviewWeek] = useState<number | null>(null);
+  const [journeyMode, setJourneyMode] =
+    useState<JourneyMode>('pregnancy');
+  const [journeyModeLoaded, setJourneyModeLoaded] = useState(false);
 
   const todayKey = useMemo(() => toDateKey(new Date()), []);
   const progress = useMemo(() => getPregnancyProgress(profile), [profile]);
@@ -639,6 +1024,44 @@ export default function HomeScreen() {
   useEffect(() => {
     setPreviewWeek(null);
   }, [progress.week]);
+
+  useEffect(() => {
+    let mounted = true;
+
+    async function loadJourneyMode() {
+      try {
+        const values = await AsyncStorage.multiGet([
+          JOURNEY_HOME_MODE_KEY,
+          APP_MODE_KEY,
+        ]);
+
+        if (!mounted) return;
+
+        const savedHomeMode = values[0]?.[1];
+        const savedAppMode = values[1]?.[1];
+
+        if (
+          savedHomeMode === 'pregnancy' ||
+          savedHomeMode === 'recovery' ||
+          savedHomeMode === 'newborn'
+        ) {
+          setJourneyMode(savedHomeMode);
+        } else if (savedAppMode === 'newborn') {
+          setJourneyMode('newborn');
+        }
+      } catch (error) {
+        console.log('Journey mode load error:', error);
+      } finally {
+        if (mounted) setJourneyModeLoaded(true);
+      }
+    }
+
+    void loadJourneyMode();
+
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   const activeWeek = previewWeek ?? progress.week;
   const activeDay = activeWeek === progress.week ? progress.day : 0;
@@ -803,6 +1226,17 @@ export default function HomeScreen() {
     ? `${formatDate(appointmentDate)}${appointmentTime ? ` • ${appointmentTime}` : ''}`
     : 'Review symptoms, medicines, and questions';
 
+  function selectJourneyMode(nextMode: JourneyMode) {
+    setJourneyMode(nextMode);
+
+    AsyncStorage.setItem(
+      JOURNEY_HOME_MODE_KEY,
+      nextMode
+    ).catch((error) => {
+      console.log('Journey mode save error:', error);
+    });
+  }
+
   const copilotSuggestions = useMemo(
     () =>
       buildCopilotSuggestions({
@@ -819,6 +1253,24 @@ export default function HomeScreen() {
       }),
     [progress, dailyCareDone, waterCups, todayKicks, medicationTotal, medicationDone, nextAppointment, latestLog, dailyStreak, babyName]
   );
+
+  if (journeyMode !== 'pregnancy' && journeyModeLoaded) {
+    return (
+      <Screen bottomSpace={118}>
+        <Header title="Preggy" />
+
+        <JourneyModeSwitcher
+          mode={journeyMode}
+          onChange={selectJourneyMode}
+        />
+
+        <FocusedJourneyHome
+          mode={journeyMode}
+          firstName={firstName}
+        />
+      </Screen>
+    );
+  }
 
   return (
     <Screen bottomSpace={118}>
@@ -858,6 +1310,11 @@ export default function HomeScreen() {
           />
         </AnimatedPressable>
       </View>
+
+      <JourneyModeSwitcher
+        mode={journeyMode}
+        onChange={selectJourneyMode}
+      />
 
       <View
         style={[
@@ -1415,6 +1872,178 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
+  journeySwitcher: {
+    minHeight: 62,
+    borderRadius: 21,
+    borderWidth: StyleSheet.hairlineWidth,
+    padding: 5,
+    marginTop: 5,
+    marginBottom: 16,
+    flexDirection: 'row',
+    gap: 4,
+  },
+  journeyModeButton: {
+    flex: 1,
+    minHeight: 50,
+    borderRadius: 17,
+    paddingHorizontal: 5,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+  },
+  journeyModeText: {
+    ...type.tiny,
+    fontSize: 9,
+  },
+  focusedWelcome: {
+    minHeight: 142,
+    justifyContent: 'center',
+    paddingHorizontal: 4,
+  },
+  focusedEyebrow: {
+    ...type.tiny,
+    letterSpacing: 1.1,
+  },
+  focusedGreeting: {
+    ...type.hero,
+    fontSize: 32,
+    lineHeight: 39,
+    marginTop: 5,
+  },
+  focusedIntro: {
+    ...type.body,
+    marginTop: 6,
+    maxWidth: 330,
+  },
+  focusedHero: {
+    minHeight: 270,
+    borderRadius: 32,
+    padding: 21,
+    justifyContent: 'flex-end',
+  },
+  focusedHeroTop: {
+    position: 'absolute',
+    top: 20,
+    left: 21,
+    right: 21,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  focusedHeroIcon: {
+    width: 53,
+    height: 53,
+    borderRadius: 19,
+    backgroundColor: '#FFFFFF',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  focusedHeroBadge: {
+    minHeight: 35,
+    borderRadius: 15,
+    paddingHorizontal: 12,
+    backgroundColor: 'rgba(255,255,255,0.17)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  focusedHeroBadgeText: {
+    ...type.tiny,
+    fontSize: 9,
+  },
+  focusedHeroLabel: {
+    ...type.tiny,
+    letterSpacing: 1,
+    opacity: 0.8,
+  },
+  focusedHeroTitle: {
+    ...type.title,
+    fontSize: 29,
+    lineHeight: 35,
+    marginTop: 6,
+  },
+  focusedHeroCopy: {
+    ...type.body,
+    marginTop: 7,
+    opacity: 0.85,
+  },
+  focusedSectionHeading: {
+    minHeight: 91,
+    paddingBottom: 13,
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    justifyContent: 'space-between',
+  },
+  focusedSectionTitle: {
+    ...type.title,
+    fontSize: 23,
+    lineHeight: 29,
+    marginTop: 3,
+  },
+  focusedSeeAll: {
+    ...type.small,
+    fontWeight: '800',
+    marginBottom: 3,
+  },
+  focusedGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 10,
+  },
+  focusedCard: {
+    width: '48%',
+    minHeight: 190,
+    borderRadius: 25,
+    borderWidth: StyleSheet.hairlineWidth,
+    padding: 15,
+  },
+  focusedCardIcon: {
+    width: 47,
+    height: 47,
+    borderRadius: 17,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  focusedCardTitle: {
+    ...type.bodyStrong,
+    fontSize: 16,
+    marginTop: 14,
+  },
+  focusedCardCopy: {
+    ...type.small,
+    marginTop: 4,
+    paddingRight: 4,
+  },
+  focusedCardArrow: {
+    position: 'absolute',
+    right: 12,
+    bottom: 12,
+    width: 34,
+    height: 34,
+    borderRadius: 13,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  focusedBottomCard: {
+    minHeight: 92,
+    borderRadius: 24,
+    borderWidth: StyleSheet.hairlineWidth,
+    paddingHorizontal: 17,
+    marginTop: 14,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  focusedBottomEyebrow: {
+    ...type.tiny,
+    fontSize: 8,
+    letterSpacing: 0.9,
+  },
+  focusedBottomTitle: {
+    ...type.bodyStrong,
+    fontSize: 17,
+    marginTop: 3,
+  },
   myWeekCard: {
     minHeight: 116,
     borderWidth: 1,
