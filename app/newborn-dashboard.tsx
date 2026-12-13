@@ -494,6 +494,72 @@ export default function NewbornDashboardScreen() {
         </AnimatedPressable>
       </View>
 
+      <AnimatedPressable
+        onPress={() => router.push('/care-shift-handoff' as never)}
+        style={[
+          styles.handoffCard,
+          {
+            backgroundColor: palette.ink,
+            borderColor: palette.ink,
+          },
+        ]}
+      >
+        <View
+          style={[
+            styles.handoffIcon,
+            { backgroundColor: palette.accent },
+          ]}
+        >
+          <Ionicons
+            name="swap-horizontal"
+            size={26}
+            color={palette.onAccent}
+          />
+        </View>
+
+        <View style={styles.handoffCopy}>
+          <Text
+            style={[
+              styles.handoffEyebrow,
+              { color: palette.accentSoft },
+            ]}
+          >
+            CARE SHIFT HANDOFF
+          </Text>
+
+          <Text
+            style={[
+              styles.handoffTitle,
+              { color: palette.surface },
+            ]}
+          >
+            Prepare the next caregiver
+          </Text>
+
+          <Text
+            style={[
+              styles.handoffDetail,
+              { color: palette.muted },
+            ]}
+          >
+            Share the latest feeding, diaper and sleep information.
+          </Text>
+        </View>
+
+        <View
+          style={[
+            styles.handoffArrow,
+            { backgroundColor: palette.surface },
+          ]}
+        >
+          <Ionicons
+            name="arrow-forward"
+            size={18}
+            color={palette.ink}
+          />
+        </View>
+      </AnimatedPressable>
+
       <View style={styles.activityHeader}>
         <View>
           <Text style={[styles.activityTitle, { color: palette.ink }]}>
@@ -736,6 +802,47 @@ const styles = StyleSheet.create({
   quickCopy: {
     ...type.small,
     marginTop: 3,
+  },
+  handoffCard: {
+    minHeight: 126,
+    borderRadius: 27,
+    borderWidth: StyleSheet.hairlineWidth,
+    padding: 16,
+    marginBottom: 25,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  handoffIcon: {
+    width: 55,
+    height: 55,
+    borderRadius: 19,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  handoffCopy: {
+    flex: 1,
+    paddingHorizontal: 13,
+  },
+  handoffEyebrow: {
+    ...type.tiny,
+    fontSize: 8,
+    letterSpacing: 0.8,
+  },
+  handoffTitle: {
+    ...type.bodyStrong,
+    fontSize: 17,
+    marginTop: 3,
+  },
+  handoffDetail: {
+    ...type.small,
+    marginTop: 4,
+  },
+  handoffArrow: {
+    width: 39,
+    height: 39,
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   activityHeader: {
     flexDirection: 'row',
